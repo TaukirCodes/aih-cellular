@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIH Cellular | Electronic Accessories</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #cdb4db, #bde0fe, #ffc8dd);
+      color: #333;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #000;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #fff;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    nav a {
+      color: #de0808;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: #fff;
+      padding: 90px 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "AIH";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 180px;
+      font-weight: bold;
+      color: rgba(255, 255, 255, 0.05);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero h1,
+    .hero p {
+      position: relative;
+      z-index: 1;
+      height: auto;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .carousel {
+      position: relative;
+      max-width: 600px;
+      margin: 40px auto 0;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .carousel-track {
+      display: flex;
+      animation: slide 12s infinite;
+    }
+
+    .carousel-item {
+      min-width: 100%;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      display: block;
+    }
+
+
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      33% { transform: translateX(-100%); }
+      66% { transform: translateX(-200%); }
+      100% { transform: translateX(0); }
+    }
+
+    .products {
+      background: linear-gradient(180deg, #ffffff, #f1f5ff);
+      padding: 50px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .product {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .product h3 {
+      margin-bottom: 5px;
+    }
+
+    .product p {
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .product button {
+      padding: 15px 15px;
+      border: none;
+      background: #000;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .product button:hover {
+      background: #333;
+    }
+
+    footer {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    .cart {
+      background: #fff;
+      padding: 20px;
+      max-width: 400px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-circle">AIH</div>
+      <h2>AIH Cellular</h2>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">Cart (<span id="cartCount">0</span>)</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Electronic Accessories Store</h1>
+    <p>Best quality mobile & electronic accessories</p>
+
+    <div class="carousel">
+      <div class="carousel-item" data-bs-ride="carousel">
+  <div class="carousel-track">
+    <div class="carousel-item">
+      <img src="https://geeklane.in/cdn/shop/files/51D4YlCzVIL.jpg?v=1727718184&width=500" class="d-block w-100" alt="Charging Cable">
+    </div>
+    <div class="carousel-item">
+      <img src="https://geeklane.in/cdn/shop/files/tyre3.jpg?v=1744388834&width=500" class="d-block w-100" alt="Bluetooth Speaker">
+    </div>
+    <div class="carousel-item">
+      <img src="https://geeklane.in/cdn/shop/files/8116956511.jpg?v=1737555693&width=500" class="d-block w-100" alt="mobile holder">
+    </div>
+  </div>
+</div>
+  </section>
+
+  <section class="products">
+    <div class="product">
+      <img src="https://geeklane.in/cdn/shop/files/2_de2a8026-0612-476c-bf2d-1d11ac923a34.png?v=1766426675&width=500" height="400px"/>
+      <h3>Charger with Cable</h3>
+      <p>$59</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQLm1hf1LBQWGwjxVrY51ZBvXWeJMF5cQ4-unJ88GvbQ4siKOVCMT22rcZY46byEvv4nF1Al5-idWAUYvJqfBJ912xVtIaCIKzASmK7PuqKfqdvj4-2Fsp4Eg" height="400px" />
+      <h3>Hammer Boom 30W Bluetooth Speaker</h3>
+      <p>$79</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQT4T0IVe_Y4SysmSyxDx5ofG_svxoCMf8w0tlxJMhihFDfGUh2EA7gxU0pmYWVn7MvnnzRZGGrRjvpYlOUbNzwP2PqF1FOk7zMI0IA5lrwY_BhqFFKR8k_" height="400px"/>
+      <h3>Redmi 20000mAh Power Bank</h3>
+      <p>$99</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR3Xs8wFzbg30SsYwiEwo1Mo7UU90jxsPN0DWkZTswcMujUFj4gZJwzDixBHcqotTYxXKh3HGiE__P6RbvJT-zgI1_6xR58GStf4yH79T_mXYhgpZIkycmJ" height="400px" />
+      <h3>Hammer Sting Flexi Wireless Bluetooth Neckband Earphones</h3>
+      <p>$19</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+  </section>
+  <nav>
+    <a href="why.html">Why AIH...?</a>
+  </nav>
+
+  <footer>
+    <p>© 2026 AIH Cellular</p>
+    <p>Specialized in Electronic Accessories</p>
+  </footer>
+
+  <script>
+    let cartCount = 0;
+
+    function addToCart() {
+      cartCount++;
+      document.getElementById('cartCount').innerText = cartCount;
+    }
+  </script>
+
+</body>
+</html>
